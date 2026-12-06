@@ -70,7 +70,7 @@ class PatientAppointmentController extends Controller
                     ->where('doctor_id', $doctorId)
                     ->where('appointment_date', $date)
                     ->where('start_time', $startTime)
-                    ->whereIn('status', ['pending', 'completed', 'cancelled'])
+                    ->whereIn('status', ['pending', 'completed'])
                     ->lockForUpdate()
                     ->exists();
 
